@@ -4,10 +4,11 @@
 Application desktop Python avec interface graphique moderne (CustomTkinter) pour organiser automatiquement les fichiers selon leur type, contenu et categories personnalisees. Specialement concue pour les etudiants BTS GPME.
 
 ## Recent Changes
+- Decembre 2025: Correction du systeme undo/redo avec integrite transactionnelle
 - 2024: Refonte complete de l'interface avec CustomTkinter (design moderne flat)
 - Ajout detection de doublons avec hash MD5
 - Dashboard avec statistiques en temps reel
-- Systeme d'annulation multiple (undo)
+- Systeme d'annulation et refaire (undo/redo) avec persistance
 - Recherche avancee dans les fichiers
 - Regles de tri pour matieres BTS GPME
 
