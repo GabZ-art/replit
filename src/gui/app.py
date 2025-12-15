@@ -353,13 +353,24 @@ class OrganisateurApp(ctk.CTk):
         
         ctk.CTkButton(
             btn_frame,
-            text="Annuler Dernier",
+            text="Annuler",
             font=self.font_normal,
-            width=150,
+            width=120,
             height=45,
             fg_color=COLORS["warning"],
             hover_color=COLORS["accent"],
             command=self._quick_undo
+        ).pack(side="left", padx=(0, 10))
+        
+        ctk.CTkButton(
+            btn_frame,
+            text="Refaire",
+            font=self.font_normal,
+            width=120,
+            height=45,
+            fg_color=COLORS["info"],
+            hover_color=COLORS["accent"],
+            command=self._quick_redo
         ).pack(side="left")
         
         preview_frame = ctk.CTkFrame(self.content_frame, fg_color=COLORS["bg_medium"], corner_radius=15)
@@ -569,13 +580,24 @@ class OrganisateurApp(ctk.CTk):
         
         ctk.CTkButton(
             btn_frame,
-            text="Annuler Derniere Action",
+            text="Annuler",
             font=self.font_normal,
-            width=200,
+            width=150,
             height=45,
             fg_color=COLORS["warning"],
             hover_color=COLORS["accent"],
             command=self._quick_undo
+        ).pack(side="left", padx=(0, 10))
+        
+        ctk.CTkButton(
+            btn_frame,
+            text="Refaire",
+            font=self.font_normal,
+            width=150,
+            height=45,
+            fg_color=COLORS["info"],
+            hover_color=COLORS["accent"],
+            command=self._quick_redo
         ).pack(side="left", padx=(0, 10))
         
         ctk.CTkButton(
@@ -981,6 +1003,17 @@ class OrganisateurApp(ctk.CTk):
     def _quick_undo(self):
         undo = UndoManager()
         success, message = undo.undo_last()
+        
+        if success:
+            self._update_status(message, COLORS["success"])
+            messagebox.showinfo("Succes", message)
+        else:
+            self._update_status(message, COLORS["warning"])
+            messagebox.showwarning("Information", message)
+    
+    def _quick_redo(self):
+        undo = UndoManager()
+        success, message = undo.redo_last()
         
         if success:
             self._update_status(message, COLORS["success"])

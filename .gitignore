@@ -30,6 +30,7 @@ ENV/
 organisateur_config.json
 organisateur_historique.log
 organisateur_undo.json
+organisateur_redo.json
 organisateur_stats.json
 .idea/
 .vscode/
